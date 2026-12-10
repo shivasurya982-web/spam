@@ -15,6 +15,7 @@ MODELS_DIR = BASE_DIR / "models"
 MODEL_ARTIFACT_PATH = MODELS_DIR / "spam_classifier.joblib"
 METRICS_JSON_PATH = MODELS_DIR / "evaluation_metrics.json"
 CHARTS_DIR = PROJECT_ROOT / "docs" / "screenshots"
+FRONTEND_DIST_DIR = PROJECT_ROOT / "frontend" / "dist"
 
 # SpamAssassin Public Corpus archives (official Apache archive)
 SPAMASSASSIN_BASE_URL = "https://spamassassin.apache.org/old/publiccorpus/"
@@ -35,7 +36,7 @@ MIN_EMAIL_CHARS = 3
 
 # Flask server settings
 FLASK_HOST = os.environ.get("FLASK_HOST", "0.0.0.0")
-FLASK_PORT = int(os.environ.get("FLASK_PORT", 5000))
+FLASK_PORT = int(os.environ.get("PORT") or os.environ.get("FLASK_PORT", 5000))
 FLASK_DEBUG = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
 ALLOWED_ORIGINS = os.environ.get(
     "ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"

@@ -396,9 +396,17 @@ git push -u origin main
 ```
 *(Note: `.venv/`, `node_modules/`, and raw dataset archives in `backend/dataset/raw/` are excluded via `.gitignore`, while the trained `spam_classifier.joblib` pipeline is included and reproducible via `python -m backend.training.train`.)*
 
-### Production Deployment
-- **Backend (Render / Railway / Fly.io):** Set start command to `gunicorn backend.app:app --bind 0.0.0.0:$PORT` and configure `ALLOWED_ORIGINS=https://<your-frontend-domain>`.
-- **Frontend (Vercel / Netlify):** Set root directory to `frontend`, build command `npm run build`, output directory `dist`, and environment variable `VITE_API_BASE_URL=https://<your-backend-domain>`.
+### Production Deployment (Single Render Web Service — Free Plan Supported)
+- **Language:** `Python 3`
+- **Build Command:**
+  ```bash
+  pip install -r backend/requirements.txt && python -c "from backend.nlp.preprocessing import ensure_nltk_resources; ensure_nltk_resources()" && npm --prefix frontend install && npm --prefix frontend run build
+  ```
+- **Start Command:**
+  ```bash
+  gunicorn backend.app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+  ```
+- Flask automatically serves the built `frontend/dist` React application alongside `/api/*` on the same domain.
 
 ## 26. Author Information
 

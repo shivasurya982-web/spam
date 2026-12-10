@@ -102,6 +102,12 @@ def test_unknown_route_and_wrong_method(client):
     assert client.get("/api/predict").status_code == 405
 
 
+def test_root_serves_frontend_when_dist_exists(client):
+    res = client.get("/")
+    assert res.status_code == 200
+    assert b"<!doctype html>" in res.data.lower()
+
+
 def test_predict_eml_upload_endpoint(client):
     import io
 

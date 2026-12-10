@@ -16,7 +16,7 @@ import logging
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import joblib
 
@@ -25,6 +25,7 @@ from backend.config import (
     FLASK_DEBUG,
     FLASK_HOST,
     FLASK_PORT,
+    FRONTEND_DIST_DIR,
     MAX_EMAIL_CHARS,
     METRICS_JSON_PATH,
     MODEL_ARTIFACT_PATH,
@@ -128,9 +129,10 @@ def _classify_email(pipeline, subject: str, body: str, combined_text: str) -> Di
 def create_app(
     model_path: Path = MODEL_ARTIFACT_PATH,
     metrics_path: Path = METRICS_JSON_PATH,
+    frontend_dist: Path = FRONTEND_DIST_DIR,
 ) -> Flask:
     """Application factory for creating and configuring the Flask API."""
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder=None)
     CORS(app, resources={r"/api/*": {"origins": ALLOWED_ORIGINS}})
 
     app.config["MODEL_PATH"] = model_path
@@ -249,6 +251,26 @@ def create_app(
             ),
             200,
         )
+
+    @app.get("/")
+    @app.get("/<path:subpath>")
+    def serve_frontend(subpath: str = ""):
+        if subpath.startswith("api/"):
+            return jsonify({"error": "Endpoint not found."}), 404
+
+        if frontend_dist.exists():
+            candidate = (frontend_dist / subpath).resolve()
+            if (
+                subpath
+                and str(candidate).startswith(str(frontend_dist.resolve()))
+                and candidate.is_file()
+            ):
+                return send_from_directory(frontend_dist, subpath)
+            index_file = frontend_dist / "index.html"
+            if index_file.is_file():
+                return send_from_directory(frontend_dist, "index.html")
+
+        return jsonify({"error": "Frontend build not found."}), 404
 
     @app.errorhandler(404)
     def not_found(_err):
