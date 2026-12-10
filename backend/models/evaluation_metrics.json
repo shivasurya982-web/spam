@@ -1,0 +1,213 @@
+{
+  "trained_at_utc": "2026-12-09T15:46:46.860918+00:00",
+  "selected_model": {
+    "key": "multinomial_nb_tfidf",
+    "name": "Multinomial Naive Bayes (TF-IDF)",
+    "algorithm": "MultinomialNB",
+    "alpha": 0.05,
+    "vectorizer": "TfidfVectorizer(ngram_range=(1, 2), max_features=25000, sublinear_tf=True)",
+    "preprocessing": "Lowercase, indicator-preserving tokens (URL/email/currency/percent/number/exclamation), curated NLTK stopwords, Porter stemming",
+    "vocabulary_size": 25000,
+    "train_time_sec": 69.007
+  },
+  "dataset": {
+    "name": "Apache SpamAssassin Public Corpus",
+    "source_url": "https://spamassassin.apache.org/old/publiccorpus/",
+    "content_type": "Real RFC 2822 emails (Subject + decoded Body)",
+    "archives": [
+      "20030228_easy_ham.tar.bz2",
+      "20030228_easy_ham_2.tar.bz2",
+      "20030228_hard_ham.tar.bz2",
+      "20030228_spam.tar.bz2",
+      "20050311_spam_2.tar.bz2"
+    ],
+    "total_clean_emails": 5922,
+    "train_size": 4737,
+    "test_size": 1185,
+    "split_ratio": "80/20 stratified",
+    "ham_count": 4109,
+    "spam_count": 1813,
+    "ham_percentage": 69.39,
+    "spam_percentage": 30.61,
+    "category_breakdown": {
+      "easy_ham": 2472,
+      "easy_ham_2": 1389,
+      "spam_2": 1331,
+      "spam": 482,
+      "hard_ham": 248
+    }
+  },
+  "alpha_tuning": {
+    "best_alpha": 0.05,
+    "alpha_search": [
+      {
+        "alpha": 0.05,
+        "mean_cv_f1": 0.9693
+      },
+      {
+        "alpha": 0.1,
+        "mean_cv_f1": 0.9678
+      },
+      {
+        "alpha": 0.25,
+        "mean_cv_f1": 0.9602
+      },
+      {
+        "alpha": 0.5,
+        "mean_cv_f1": 0.9523
+      },
+      {
+        "alpha": 1.0,
+        "mean_cv_f1": 0.9364
+      }
+    ]
+  },
+  "preprocessing_comparison": [
+    {
+      "name": "Basic (Strip URLs/Numbers, Stopwords, No Stemming)",
+      "key": "basic_no_indicators",
+      "cv_accuracy": 0.9732,
+      "cv_precision_spam": 0.9846,
+      "cv_recall_spam": 0.9269,
+      "cv_f1_spam": 0.9549
+    },
+    {
+      "name": "Indicator-Preserving + Stopwords + Lemmatization",
+      "key": "indicators_lemma",
+      "cv_accuracy": 0.9723,
+      "cv_precision_spam": 0.9825,
+      "cv_recall_spam": 0.9262,
+      "cv_f1_spam": 0.9535
+    },
+    {
+      "name": "Indicator-Preserving + Stopwords + Porter Stemming",
+      "key": "indicators_stem",
+      "cv_accuracy": 0.9717,
+      "cv_precision_spam": 0.9832,
+      "cv_recall_spam": 0.9234,
+      "cv_f1_spam": 0.9523
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.9806,
+    "precision_spam": 0.9775,
+    "recall_spam": 0.9587,
+    "f1_spam": 0.968,
+    "precision_ham": 0.9819,
+    "recall_ham": 0.9903,
+    "f1_ham": 0.9861,
+    "false_positive_rate": 0.0097,
+    "false_negative_rate": 0.0413,
+    "confusion_matrix": {
+      "labels": [
+        "Ham (0)",
+        "Spam (1)"
+      ],
+      "matrix": [
+        [
+          814,
+          8
+        ],
+        [
+          15,
+          348
+        ]
+      ],
+      "true_negatives": 814,
+      "false_positives": 8,
+      "false_negatives": 15,
+      "true_positives": 348
+    },
+    "classification_report": {
+      "Ham": {
+        "precision": 0.9819059107358263,
+        "recall": 0.9902676399026764,
+        "f1-score": 0.9860690490611751,
+        "support": 822.0
+      },
+      "Spam": {
+        "precision": 0.9775280898876404,
+        "recall": 0.9586776859504132,
+        "f1-score": 0.9680111265646731,
+        "support": 363.0
+      },
+      "accuracy": 0.980590717299578,
+      "macro avg": {
+        "precision": 0.9797170003117334,
+        "recall": 0.9744726629265448,
+        "f1-score": 0.9770400878129242,
+        "support": 1185.0
+      },
+      "weighted avg": {
+        "precision": 0.9805648567544833,
+        "recall": 0.980590717299578,
+        "f1-score": 0.9805373816635123,
+        "support": 1185.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n         Ham       0.98      0.99      0.99       822\n        Spam       0.98      0.96      0.97       363\n\n    accuracy                           0.98      1185\n   macro avg       0.98      0.97      0.98      1185\nweighted avg       0.98      0.98      0.98      1185\n",
+    "roc_auc": 0.9972
+  },
+  "model_comparison": [
+    {
+      "key": "multinomial_nb_tfidf",
+      "name": "Multinomial Naive Bayes (TF-IDF)",
+      "train_time_sec": 69.007,
+      "accuracy": 0.9806,
+      "precision_spam": 0.9775,
+      "recall_spam": 0.9587,
+      "f1_spam": 0.968,
+      "precision_ham": 0.9819,
+      "recall_ham": 0.9903,
+      "false_positive_rate": 0.0097,
+      "false_positives": 8,
+      "false_negatives": 15,
+      "roc_auc": 0.9972
+    },
+    {
+      "key": "multinomial_nb_count",
+      "name": "Multinomial Naive Bayes (CountVectorizer / BoW)",
+      "train_time_sec": 77.911,
+      "accuracy": 0.9755,
+      "precision_spam": 0.9799,
+      "recall_spam": 0.9394,
+      "f1_spam": 0.9592,
+      "precision_ham": 0.9737,
+      "recall_ham": 0.9915,
+      "false_positive_rate": 0.0085,
+      "false_positives": 7,
+      "false_negatives": 22,
+      "roc_auc": 0.9933
+    },
+    {
+      "key": "logistic_regression_tfidf",
+      "name": "Logistic Regression (TF-IDF)",
+      "train_time_sec": 77.297,
+      "accuracy": 0.9823,
+      "precision_spam": 0.9831,
+      "recall_spam": 0.9587,
+      "f1_spam": 0.9707,
+      "precision_ham": 0.9819,
+      "recall_ham": 0.9927,
+      "false_positive_rate": 0.0073,
+      "false_positives": 6,
+      "false_negatives": 15,
+      "roc_auc": 0.9981
+    },
+    {
+      "key": "linear_svm_tfidf",
+      "name": "Support Vector Machine - LinearSVC (TF-IDF)",
+      "train_time_sec": 75.1,
+      "accuracy": 0.9882,
+      "precision_spam": 0.9807,
+      "recall_spam": 0.9807,
+      "f1_spam": 0.9807,
+      "precision_ham": 0.9915,
+      "recall_ham": 0.9915,
+      "false_positive_rate": 0.0085,
+      "false_positives": 7,
+      "false_negatives": 7,
+      "roc_auc": 0.999
+    }
+  ]
+}

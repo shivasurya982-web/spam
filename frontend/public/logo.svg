@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="crimsonGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f87171" />
+      <stop offset="50%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M32 5L10 14.5V30.5C10 44.5 19.4 56.6 32 60C44.6 56.6 54 44.5 54 30.5V14.5L32 5Z"
+    fill="#0b0406"
+    stroke="url(#crimsonGrad)"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <rect
+    x="19"
+    y="23"
+    width="26"
+    height="18"
+    rx="3"
+    stroke="#ef4444"
+    stroke-width="2.4"
+    fill="#18070a"
+  />
+  <path
+    d="M20 25L32 34L44 25"
+    stroke="#fca5a5"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
