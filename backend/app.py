@@ -253,27 +253,31 @@ def create_app(
         )
 
     @app.get("/")
-    @app.get("/<path:subpath>")
-    def serve_frontend(subpath: str = ""):
-        if subpath.startswith("api/"):
-            return jsonify({"error": "Endpoint not found."}), 404
-
-        if frontend_dist.exists():
-            candidate = (frontend_dist / subpath).resolve()
-            if (
-                subpath
-                and str(candidate).startswith(str(frontend_dist.resolve()))
-                and candidate.is_file()
-            ):
-                return send_from_directory(frontend_dist, subpath)
-            index_file = frontend_dist / "index.html"
-            if index_file.is_file():
-                return send_from_directory(frontend_dist, "index.html")
-
+    def serve_index():
+        index_file = frontend_dist / "index.html"
+        if index_file.is_file():
+            return send_from_directory(frontend_dist, "index.html")
         return jsonify({"error": "Frontend build not found."}), 404
+
+    @app.get("/assets/<path:filename>")
+    def serve_assets(filename: str):
+        assets_dir = frontend_dist / "assets"
+        if assets_dir.is_dir():
+            return send_from_directory(assets_dir, filename)
+        return jsonify({"error": "Asset not found."}), 404
+
+    @app.get("/logo.svg")
+    def serve_logo():
+        if (frontend_dist / "logo.svg").is_file():
+            return send_from_directory(frontend_dist, "logo.svg")
+        return jsonify({"error": "Logo not found."}), 404
 
     @app.errorhandler(404)
     def not_found(_err):
+        if not request.path.startswith("/api/"):
+            index_file = frontend_dist / "index.html"
+            if index_file.is_file():
+                return send_from_directory(frontend_dist, "index.html")
         return jsonify({"error": "Endpoint not found."}), 404
 
     @app.errorhandler(405)
